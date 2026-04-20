@@ -8,14 +8,17 @@ public class SortedList {
     }
 
     public void add(String value) {
-        int index = binarySearch(value);
+        int result = binarySearch(value);
+        int insertIndex;
 
-        if (index >= 0) {
-            list.add(index, value);
-        } else {
-            int insertIndex = -(index + 1);
-            list.add(value);
+        if (result >= 0) {
+            insertIndex = result;   // already exists
         }
+        else {
+            insertIndex = -(result + 1); // insertion point
+        }
+
+        list.add(insertIndex, value);
     }
 
     public int search(String key) {
